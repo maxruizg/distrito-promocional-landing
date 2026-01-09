@@ -14,20 +14,36 @@ type Pages = {
   "/": {
     params: {};
   };
+  "/inventario": {
+    params: {};
+  };
+  "/showroom": {
+    params: {};
+  };
 };
 
 type RouteFiles = {
   "root.tsx": {
     id: "root";
-    page: "/";
+    page: "/" | "/inventario" | "/showroom";
   };
   "routes/_index.tsx": {
     id: "routes/_index";
     page: "/";
+  };
+  "routes/inventario.tsx": {
+    id: "routes/inventario";
+    page: "/inventario";
+  };
+  "routes/showroom.tsx": {
+    id: "routes/showroom";
+    page: "/showroom";
   };
 };
 
 type RouteModules = {
   "root": typeof import("./app/root.tsx");
   "routes/_index": typeof import("./app/routes/_index.tsx");
+  "routes/inventario": typeof import("./app/routes/inventario.tsx");
+  "routes/showroom": typeof import("./app/routes/showroom.tsx");
 };

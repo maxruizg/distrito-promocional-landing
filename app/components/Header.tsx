@@ -3,12 +3,12 @@ import { Link } from "react-router";
 import { motion, AnimatePresence } from "framer-motion";
 
 const navLinks = [
-  { name: "Inicio", href: "#inicio" },
-  { name: "Soluciones", href: "#soluciones" },
-  { name: "Características", href: "#caracteristicas" },
-  { name: "Planes", href: "#planes" },
-  { name: "Servicios", href: "#servicios" },
-  { name: "Contacto", href: "#contacto" },
+  { name: "Inicio", href: "/", isRoute: true },
+  { name: "Inventario", href: "/inventario", isRoute: true },
+  { name: "Showroom", href: "/showroom", isRoute: true },
+  { name: "Planes", href: "/#planes", isRoute: false },
+  { name: "Servicios", href: "/#servicios", isRoute: false },
+  { name: "Contacto", href: "/#contacto", isRoute: false },
 ];
 
 export default function Header() {
@@ -54,11 +54,17 @@ export default function Header() {
 
           {/* Desktop Navigation */}
           <div className="hidden lg:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <a key={link.name} href={link.href} className="nav-link">
-                {link.name}
-              </a>
-            ))}
+            {navLinks.map((link) =>
+              link.isRoute ? (
+                <Link key={link.name} to={link.href} className="nav-link">
+                  {link.name}
+                </Link>
+              ) : (
+                <a key={link.name} href={link.href} className="nav-link">
+                  {link.name}
+                </a>
+              )
+            )}
           </div>
 
           {/* CTA Buttons */}
@@ -111,19 +117,36 @@ export default function Header() {
           >
             <div className="container-custom py-6">
               <div className="flex flex-col gap-4">
-                {navLinks.map((link, index) => (
-                  <motion.a
-                    key={link.name}
-                    href={link.href}
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: index * 0.05 }}
-                    className="text-gray-300 hover:text-white py-2 text-lg font-medium transition-colors"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                  >
-                    {link.name}
-                  </motion.a>
-                ))}
+                {navLinks.map((link, index) =>
+                  link.isRoute ? (
+                    <motion.div
+                      key={link.name}
+                      initial={{ opacity: 0, x: -20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: index * 0.05 }}
+                    >
+                      <Link
+                        to={link.href}
+                        className="text-gray-300 hover:text-white py-2 text-lg font-medium transition-colors block"
+                        onClick={() => setIsMobileMenuOpen(false)}
+                      >
+                        {link.name}
+                      </Link>
+                    </motion.div>
+                  ) : (
+                    <motion.a
+                      key={link.name}
+                      href={link.href}
+                      initial={{ opacity: 0, x: -20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: index * 0.05 }}
+                      className="text-gray-300 hover:text-white py-2 text-lg font-medium transition-colors"
+                      onClick={() => setIsMobileMenuOpen(false)}
+                    >
+                      {link.name}
+                    </motion.a>
+                  )
+                )}
                 <div className="flex flex-col gap-3 pt-4 border-t border-white/10">
                   <a href="#demo" className="btn btn-secondary text-center">
                     Ver demo
